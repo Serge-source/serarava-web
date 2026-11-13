@@ -20,9 +20,10 @@ model Property {
   instagram String   @default("")
   facebook  String   @default("")
   // Integrations
-  mapsEmbed    String @default("")
-  notifyEmail  String @default("")
-  analyticsId  String @default("")
+  mapsEmbed       String  @default("")
+  notifyEmail     String  @default("")
+  analyticsId     String  @default("")
+  maintenanceMode Boolean @default(false)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }

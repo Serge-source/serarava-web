@@ -73,7 +73,7 @@ export default function GalleryPage() {
           {items.length} photo{items.length !== 1 ? 's' : ''} · Max 8 MB per image (JPEG, PNG, WebP)
         </span>
         <button
-          onClick={() => setItems(arr => [...arr, { id: `g-new-${Date.now()}`, cat: 'Property', caption: '' }])}
+          onClick={() => setItems(arr => [{ id: `g-new-${Date.now()}`, cat: 'Property', caption: '' }, ...arr])}
           style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '9px 14px', border: 'none', borderRadius: 10, background: '#263D35', color: '#F8F6F1', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}
         >
           <Plus size={14} /> Add slot

@@ -1,12 +1,29 @@
 'use client'
 
+import NextImage from 'next/image'
+
 interface ImageSlotProps {
+  src?: string
   placeholder?: string
   className?: string
   contain?: boolean
+  priority?: boolean
 }
 
-export default function ImageSlot({ placeholder, className = '', contain = false }: ImageSlotProps) {
+export default function ImageSlot({ src, placeholder, className = '', contain = false, priority = false }: ImageSlotProps) {
+  if (src) {
+    return (
+      <NextImage
+        src={src}
+        alt={placeholder ?? ''}
+        fill
+        priority={priority}
+        className={className}
+        style={{ objectFit: contain ? 'contain' : 'cover' }}
+        sizes="100vw"
+      />
+    )
+  }
   return (
     <div
       className={`absolute inset-0 flex items-center justify-center bg-sand ${className}`}

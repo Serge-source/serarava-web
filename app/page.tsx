@@ -42,7 +42,18 @@ const homeJsonLd = {
 const p = pages.home
 const homeExplore = explore.filter(e => ['eagle', 'palm', 'arashi', 'dining'].includes(e.key))
 
-export default function HomePage() {
+async function getSiteImages(): Promise<{ hero?: string; welcome?: string; cta?: string }> {
+  try {
+    const { db } = await import('@/lib/db')
+    const row = await db.pageContent.findUnique({ where: { key: 'site-images' } })
+    return (row?.data as Record<string, string>) ?? {}
+  } catch {
+    return {}
+  }
+}
+
+export default async function HomePage() {
+  const imgs = await getSiteImages()
   return (
     <div style={{ background: '#F8F6F1', color: '#292929' }}>
       <script
@@ -63,7 +74,7 @@ export default function HomePage() {
           }}
         >
           <div style={{ position: 'absolute', inset: 0, background: '#E8DDCC' }}>
-            <ImageSlot placeholder="Full-width tropical resort photo (placeholder)" />
+            <ImageSlot src={imgs.hero} placeholder="Full-width tropical resort photo (placeholder)" priority />
           </div>
           <div
             style={{
@@ -180,7 +191,7 @@ export default function HomePage() {
               boxShadow: '0 30px 60px -36px rgba(38,61,53,0.45)',
             }}
           >
-            <ImageSlot placeholder="Garden and pool photo (placeholder)" />
+            <ImageSlot src={imgs.welcome} placeholder="Garden and pool photo (placeholder)" />
           </div>
         </section>
 
@@ -365,7 +376,7 @@ export default function HomePage() {
         {/* CTA */}
         <section aria-label="Book your stay" style={{ position: 'relative', overflow: 'hidden', background: '#263D35' }}>
           <div style={{ position: 'absolute', inset: 0 }}>
-            <ImageSlot placeholder="Sunset beach photo (placeholder)" />
+            <ImageSlot src={imgs.cta} placeholder="Sunset beach photo (placeholder)" />
           </div>
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'rgba(38,61,53,0.78)' }} />
           <div

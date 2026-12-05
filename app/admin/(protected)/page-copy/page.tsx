@@ -1,8 +1,129 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
+import Image from 'next/image'
+import { Upload } from 'lucide-react'
 import { AdminCard, AdminPageHeader, fieldStyle, labelStyle, labelTextStyle } from '../components/AdminCard'
 import { pages as seedPages, property as seedProperty, contact as seedContact } from '@/content/seed'
+
+interface SiteImages {
+  hero?: string
+  welcome?: string
+  cta?: string
+}
+
+const IMAGE_SLOTS = [
+  { key: 'hero' as const, label: 'Hero (full-width banner)', desc: 'Main homepage background — wide landscape works best' },
+  { key: 'welcome' as const, label: 'Welcome section photo', desc: 'Garden or pool photo next to the welcome text' },
+  { key: 'cta' as const, label: 'Call-to-action background', desc: 'Sunset or beach photo behind the "Book your stay" section' },
+]
+
+function ImageUploadTile({
+  label,
+  desc,
+  value,
+  onChange,
+}: {
+  label: string
+  desc: string
+  value: string | undefined
+  onChange: (url: string) => void
+}) {
+  const [uploading, setUploading] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  const upload = useCallback(async (file: File) => {
+    setUploading(true)
+    try {
+      const form = new FormData()
+      form.append('file', file)
+      const res = await fetch('/api/admin/upload', { method: 'POST', body: form })
+      const data = await res.json()
+      if (data.url) onChange(data.url)
+      else alert(data.error ?? 'Upload failed')
+    } catch {
+      alert('Upload failed — check your connection and try again.')
+    } finally {
+      setUploading(false)
+    }
+  }, [onChange])
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <span style={labelTextStyle}>{label}</span>
+      <span style={{ fontSize: 12, color: '#6B6A65', marginTop: -4 }}>{desc}</span>
+
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/gif"
+        style={{ display: 'none' }}
+        onChange={e => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = '' }}
+      />
+
+      <div
+        onClick={() => !uploading && inputRef.current?.click()}
+        onDragOver={e => e.preventDefault()}
+        onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) upload(f) }}
+        role="button"
+        tabIndex={0}
+        onKeyDown={e => e.key === 'Enter' && inputRef.current?.click()}
+        aria-label={value ? `Replace ${label}` : `Upload ${label}`}
+        style={{
+          position: 'relative',
+          height: 140,
+          borderRadius: 12,
+          overflow: 'hidden',
+          background: value ? '#000' : '#E8DDCC',
+          border: value ? 'none' : '2px dashed #C5A875',
+          cursor: uploading ? 'wait' : 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flexDirection: 'column',
+          gap: 8,
+          outline: 'none',
+        }}
+      >
+        {value && (
+          <Image
+            src={value}
+            alt={label}
+            fill
+            style={{ objectFit: 'cover', opacity: uploading ? 0.4 : 1, transition: 'opacity .2s' }}
+            sizes="(max-width: 768px) 100vw, 400px"
+          />
+        )}
+        <div style={{
+          position: 'absolute', inset: 0,
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6,
+        }}>
+          {uploading ? (
+            <span style={{ fontSize: 12, color: value ? '#fff' : '#7A6236', fontWeight: 700, background: 'rgba(0,0,0,0.4)', padding: '4px 10px', borderRadius: 8 }}>Uploading…</span>
+          ) : !value ? (
+            <>
+              <Upload size={20} style={{ color: '#7A6236' }} />
+              <span style={{ fontSize: 12, color: '#7A6236', fontWeight: 700 }}>Click or drop to upload</span>
+            </>
+          ) : (
+            <div style={{ position: 'absolute', bottom: 8, right: 8, padding: '4px 10px', borderRadius: 8, background: 'rgba(0,0,0,0.6)', color: '#fff', fontSize: 11, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
+              <Upload size={11} /> Replace
+            </div>
+          )}
+        </div>
+      </div>
+
+      {value && (
+        <button
+          onClick={() => onChange('')}
+          style={{ alignSelf: 'flex-start', fontSize: 12, color: '#A3412F', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+        >
+          Remove photo
+        </button>
+      )}
+    </div>
+  )
+}
 
 export default function PageCopyPage() {
   const [prop, setProp] = useState(seedProperty)
@@ -10,7 +131,30 @@ export default function PageCopyPage() {
   const [about, setAbout] = useState(seedPages.about)
   const [booking, setBooking] = useState(seedPages.booking)
   const [contactData, setContact] = useState(seedContact)
+  const [siteImages, setSiteImages] = useState<SiteImages>({})
   const [saved, setSaved] = useState(false)
+  const [imagesSaved, setImagesSaved] = useState(false)
+
+  useEffect(() => {
+    fetch('/api/admin/site-images')
+      .then(r => r.json())
+      .then((d: SiteImages) => setSiteImages(d))
+      .catch(() => {})
+  }, [])
+
+  async function saveImages() {
+    try {
+      await fetch('/api/admin/site-images', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(siteImages),
+      })
+      setImagesSaved(true)
+      setTimeout(() => setImagesSaved(false), 2500)
+    } catch {
+      alert('Failed to save — check your connection.')
+    }
+  }
 
   const field = (label: string, value: string, onChange: (v: string) => void, area = false) => (
     <label key={label} style={labelStyle}>
@@ -25,6 +169,30 @@ export default function PageCopyPage() {
   return (
     <>
       <AdminPageHeader title="Page Copy" desc="Text content across all public pages." />
+
+      {/* Homepage photos — most visible card, placed first */}
+      <AdminCard title="Homepage photos" desc="Upload real photos to replace the placeholder backgrounds on the homepage.">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,280px),1fr))', gap: '18px 20px' }}>
+          {IMAGE_SLOTS.map(slot => (
+            <ImageUploadTile
+              key={slot.key}
+              label={slot.label}
+              desc={slot.desc}
+              value={siteImages[slot.key]}
+              onChange={url => setSiteImages(prev => ({ ...prev, [slot.key]: url }))}
+            />
+          ))}
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 8 }}>
+          {imagesSaved && <span style={{ display: 'flex', alignItems: 'center', fontSize: 13, color: '#5E6F58' }}>✓ Photos saved.</span>}
+          <button
+            onClick={saveImages}
+            style={{ padding: '11px 22px', border: 'none', borderRadius: 10, background: '#263D35', color: '#F8F6F1', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
+          >
+            Save photos
+          </button>
+        </div>
+      </AdminCard>
 
       <AdminCard title="Property">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))', gap: '14px 18px' }}>

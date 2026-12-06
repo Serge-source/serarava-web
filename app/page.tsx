@@ -8,6 +8,8 @@ import { pages, categories, amenities, explore, seo } from '@/content/seed'
 
 const pageSeo = seo.find(s => s.key === 'home')!
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: pageSeo.title,
   description: pageSeo.description,

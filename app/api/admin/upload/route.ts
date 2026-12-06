@@ -28,9 +28,14 @@ export async function POST(req: NextRequest) {
   const ext = file.name.split('.').pop()?.toLowerCase() ?? 'jpg'
   const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
 
-  const uploadsDir = join(process.cwd(), 'public', 'uploads')
-  await mkdir(uploadsDir, { recursive: true })
-  await writeFile(join(uploadsDir, name), buffer)
+  try {
+    const uploadsDir = join(process.cwd(), 'public', 'uploads')
+    await mkdir(uploadsDir, { recursive: true })
+    await writeFile(join(uploadsDir, name), buffer)
+  } catch (err) {
+    console.error('[upload] filesystem error:', err)
+    return NextResponse.json({ error: 'Failed to save file — storage may be read-only' }, { status: 500 })
+  }
 
   return NextResponse.json({ url: `/uploads/${name}` })
 }

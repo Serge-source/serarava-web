@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useRef, useEffect, useCallback } from 'react'
-import Image from 'next/image'
 import { Upload } from 'lucide-react'
 import { AdminCard, AdminPageHeader, fieldStyle, labelStyle, labelTextStyle } from '../components/AdminCard'
 import { pages as seedPages, property as seedProperty, contact as seedContact } from '@/content/seed'
@@ -86,12 +85,11 @@ function ImageUploadTile({
         }}
       >
         {value && (
-          <Image
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
             src={value}
             alt={label}
-            fill
-            style={{ objectFit: 'cover', opacity: uploading ? 0.4 : 1, transition: 'opacity .2s' }}
-            sizes="(max-width: 768px) 100vw, 400px"
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: uploading ? 0.4 : 1, transition: 'opacity .2s' }}
           />
         )}
         <div style={{

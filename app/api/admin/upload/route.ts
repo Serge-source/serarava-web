@@ -37,5 +37,5 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Failed to save file — storage may be read-only' }, { status: 500 })
   }
 
-  return NextResponse.json({ url: `/uploads/${name}` })
+  return NextResponse.json({ url: `/api/uploads/${name}` })
 }

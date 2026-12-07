@@ -47,5 +47,6 @@ EXPOSE 8080
 ENV PORT=8080
 ENV HOSTNAME="0.0.0.0"
 
-# Run migrations against the live database, then start the server
-CMD ["sh", "-c", "node ./node_modules/prisma/build/index.js migrate deploy && node server.js"]
+# Run migrations against the live database, then start the server.
+# Use ; not && so the server always starts even if migration fails.
+CMD ["sh", "-c", "node ./node_modules/prisma/build/index.js migrate deploy 2>&1; node server.js"]

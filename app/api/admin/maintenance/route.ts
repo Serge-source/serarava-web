@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { db } = await import('@/lib/db')
+    const db = await (await import('@/lib/db')).getDb()
     await db.property.upsert({
       where: { id: 'main' },
       update: { maintenanceMode: !!enabled },
@@ -29,7 +29,7 @@ export async function GET() {
     return NextResponse.json({ maintenanceMode: false })
   }
   try {
-    const { db } = await import('@/lib/db')
+    const db = await (await import('@/lib/db')).getDb()
     const prop = await db.property.findUnique({ where: { id: 'main' } })
     return NextResponse.json({ maintenanceMode: prop?.maintenanceMode ?? false })
   } catch {

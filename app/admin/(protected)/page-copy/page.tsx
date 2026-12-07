@@ -142,11 +142,16 @@ export default function PageCopyPage() {
 
   async function saveImages() {
     try {
-      await fetch('/api/admin/site-images', {
+      const res = await fetch('/api/admin/site-images', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(siteImages),
       })
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}))
+        alert(`Failed to save photos: ${data.error ?? res.statusText}`)
+        return
+      }
       setImagesSaved(true)
       setTimeout(() => setImagesSaved(false), 2500)
     } catch {

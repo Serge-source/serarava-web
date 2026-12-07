@@ -6,7 +6,7 @@ export const metadata = { title: 'Messages | Serava Admin' }
 async function getMessages() {
   if (!process.env.DATABASE_URL) return []
   try {
-    const { db } = await import('@/lib/db')
+    const db = await (await import('@/lib/db')).getDb()
     return await db.message.findMany({ orderBy: { createdAt: 'desc' }, take: 100 })
   } catch {
     return []

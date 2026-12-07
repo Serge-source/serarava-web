@@ -46,7 +46,7 @@ const homeExplore = explore.filter(e => ['eagle', 'palm', 'arashi', 'dining'].in
 
 async function getSiteImages(): Promise<{ hero?: string; welcome?: string; cta?: string }> {
   try {
-    const { db } = await import('@/lib/db')
+    const db = await (await import('@/lib/db')).getDb()
     const row = await db.pageContent.findUnique({ where: { key: 'site-images' } })
     return (row?.data as Record<string, string>) ?? {}
   } catch {

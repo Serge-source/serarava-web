@@ -51,7 +51,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         // When DATABASE_URL is configured and prisma is generated, check DB.
         if (process.env.DATABASE_URL) {
           try {
-            const { db } = await import('@/lib/db')
+            const db = await (await import('@/lib/db')).getDb()
             const user = await db.user.findUnique({
               where: { email: parsed.data.email },
             })

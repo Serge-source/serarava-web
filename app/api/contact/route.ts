@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
   // Persist to DB if Prisma is available (DATABASE_URL set + prisma generate run)
   if (process.env.DATABASE_URL) {
     try {
-      const { db } = await import('@/lib/db')
+      const db = await (await import('@/lib/db')).getDb()
       await db.message.create({ data: { name, email, subject, message } })
     } catch (err) {
       console.error('[contact] DB write failed:', err)

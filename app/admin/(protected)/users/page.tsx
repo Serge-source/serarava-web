@@ -9,7 +9,7 @@ export const metadata = { title: 'Users & Roles | Serava Admin' }
 async function getUsers() {
   if (!process.env.DATABASE_URL) return adminUsers
   try {
-    const { db } = await import('@/lib/db')
+    const db = await (await import('@/lib/db')).getDb()
     const users = await db.user.findMany({ orderBy: { createdAt: 'asc' } })
     return users.map(u => ({ id: u.id, name: u.name, email: u.email, role: u.role, status: u.status }))
   } catch {

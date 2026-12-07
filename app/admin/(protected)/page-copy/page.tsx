@@ -148,8 +148,10 @@ export default function PageCopyPage() {
         body: JSON.stringify(siteImages),
       })
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}))
-        alert(`Failed to save photos: ${data.error ?? res.statusText}`)
+        const text = await res.text().catch(() => '')
+        let msg = ''
+        try { msg = JSON.parse(text).error ?? '' } catch { msg = text.slice(0, 200) }
+        alert(`Failed to save photos (HTTP ${res.status}): ${msg || '(no details — check Railway logs)'}`)
         return
       }
       setImagesSaved(true)

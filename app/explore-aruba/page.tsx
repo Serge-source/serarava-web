@@ -6,6 +6,8 @@ import { explore, seo } from '@/content/seed'
 
 const pageSeo = seo.find(s => s.key === 'explore')!
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: pageSeo.title,
   description: pageSeo.description,
@@ -15,7 +17,18 @@ export const metadata: Metadata = {
 
 const cats = ['All', ...Array.from(new Set(explore.map(e => e.cat)))]
 
-export default function ExploreArubaPage() {
+async function getSiteImages(): Promise<Record<string, string>> {
+  try {
+    const db = await (await import('@/lib/db')).getDb()
+    const row = await db.pageContent.findUnique({ where: { key: 'site-images' } })
+    return (row?.data as Record<string, string>) ?? {}
+  } catch {
+    return {}
+  }
+}
+
+export default async function ExploreArubaPage() {
+  const imgs = await getSiteImages()
   return (
     <div style={{ background: '#F8F6F1', color: '#292929' }}>
       <SiteNav active="explore" />
@@ -49,7 +62,7 @@ export default function ExploreArubaPage() {
                     key={e.key}
                     style={{ position: 'relative', height: 380, borderRadius: 22, overflow: 'hidden', background: '#D8CBB6' }}
                   >
-                    <ImageSlot placeholder={`${e.title} (placeholder)`} />
+                    <ImageSlot src={imgs[`explore_${e.key}`]} placeholder={`${e.title} (placeholder)`} />
                     <div
                       style={{
                         position: 'absolute',

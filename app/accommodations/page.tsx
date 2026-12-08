@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Users } from 'lucide-react'
 import SiteNav from '@/components/SiteNav'
@@ -19,7 +19,12 @@ const filters: { key: Filter; label: string }[] = [
 
 export default function AccommodationsPage() {
   const [filter, setFilter] = useState<Filter>('all')
+  const [siteImages, setSiteImages] = useState<Record<string, string>>({})
   const shown = categories.filter(c => filter === 'all' || c.slug === filter)
+
+  useEffect(() => {
+    fetch('/api/admin/site-images').then(r => r.json()).then(setSiteImages).catch(() => {})
+  }, [])
 
   return (
     <div style={{ background: '#F8F6F1', color: '#292929' }}>
@@ -85,7 +90,7 @@ export default function AccommodationsPage() {
                 }}
               >
                 <div style={{ position: 'relative', minHeight: 360, background: '#E8DDCC' }}>
-                  <ImageSlot placeholder={`${c.photo} (placeholder)`} />
+                  <ImageSlot src={siteImages[`cat_${c.slug}`]} placeholder={`${c.photo} (placeholder)`} />
                 </div>
                 <div style={{ padding: '44px 40px', display: 'flex', flexDirection: 'column', gap: 18 }}>
                   <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#7A6236' }}>

@@ -9,12 +9,32 @@ interface SiteImages {
   hero?: string
   welcome?: string
   cta?: string
+  cat_studios?: string
+  cat_suites?: string
+  cat_villa?: string
+  explore_eagle?: string
+  explore_palm?: string
+  explore_arashi?: string
+  explore_dining?: string
 }
 
 const IMAGE_SLOTS = [
   { key: 'hero' as const, label: 'Hero (full-width banner)', desc: 'Main homepage background — wide landscape works best' },
   { key: 'welcome' as const, label: 'Welcome section photo', desc: 'Garden or pool photo next to the welcome text' },
   { key: 'cta' as const, label: 'Call-to-action background', desc: 'Sunset or beach photo behind the "Book your stay" section' },
+]
+
+const CATEGORY_SLOTS = [
+  { key: 'cat_studios' as const, label: 'Studio interior', desc: 'Photo shown on the Studios card and category page' },
+  { key: 'cat_suites' as const, label: 'Suite living space', desc: 'Photo shown on the Suites card and category page' },
+  { key: 'cat_villa' as const, label: 'Private villa exterior', desc: 'Photo shown on the Private Villa card and category page' },
+]
+
+const EXPLORE_SLOTS = [
+  { key: 'explore_eagle' as const, label: 'Eagle Beach', desc: 'Photo for the Eagle Beach explore card' },
+  { key: 'explore_palm' as const, label: 'Palm Beach', desc: 'Photo for the Palm Beach explore card' },
+  { key: 'explore_arashi' as const, label: 'Arashi Beach', desc: 'Photo for the Arashi Beach explore card' },
+  { key: 'explore_dining' as const, label: 'Restaurants & Dining', desc: 'Photo for the Restaurants & Dining explore card' },
 ]
 
 function ImageUploadTile({
@@ -175,7 +195,7 @@ export default function PageCopyPage() {
     <>
       <AdminPageHeader title="Page Copy" desc="Text content across all public pages." />
 
-      {/* Homepage photos — most visible card, placed first */}
+      {/* Homepage photos */}
       <AdminCard title="Homepage photos" desc="Upload real photos to replace the placeholder backgrounds on the homepage.">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,280px),1fr))', gap: '18px 20px' }}>
           {IMAGE_SLOTS.map(slot => (
@@ -188,16 +208,48 @@ export default function PageCopyPage() {
             />
           ))}
         </div>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginTop: 8 }}>
-          {imagesSaved && <span style={{ display: 'flex', alignItems: 'center', fontSize: 13, color: '#5E6F58' }}>✓ Photos saved.</span>}
-          <button
-            onClick={saveImages}
-            style={{ padding: '11px 22px', border: 'none', borderRadius: 10, background: '#263D35', color: '#F8F6F1', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
-          >
-            Save photos
-          </button>
+      </AdminCard>
+
+      {/* Category photos */}
+      <AdminCard title="Category photos" desc="One photo per accommodation type — shown on category cards and individual category pages.">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,280px),1fr))', gap: '18px 20px' }}>
+          {CATEGORY_SLOTS.map(slot => (
+            <ImageUploadTile
+              key={slot.key}
+              label={slot.label}
+              desc={slot.desc}
+              value={siteImages[slot.key]}
+              onChange={url => setSiteImages(prev => ({ ...prev, [slot.key]: url }))}
+            />
+          ))}
         </div>
       </AdminCard>
+
+      {/* Explore section photos */}
+      <AdminCard title="Explore section photos" desc="Photos for the Explore Aruba cards on the homepage and explore page.">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,280px),1fr))', gap: '18px 20px' }}>
+          {EXPLORE_SLOTS.map(slot => (
+            <ImageUploadTile
+              key={slot.key}
+              label={slot.label}
+              desc={slot.desc}
+              value={siteImages[slot.key]}
+              onChange={url => setSiteImages(prev => ({ ...prev, [slot.key]: url }))}
+            />
+          ))}
+        </div>
+      </AdminCard>
+
+      {/* Save all photos */}
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
+        {imagesSaved && <span style={{ display: 'flex', alignItems: 'center', fontSize: 13, color: '#5E6F58' }}>✓ Photos saved.</span>}
+        <button
+          onClick={saveImages}
+          style={{ padding: '11px 22px', border: 'none', borderRadius: 10, background: '#263D35', color: '#F8F6F1', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
+        >
+          Save photos
+        </button>
+      </div>
 
       <AdminCard title="Property">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))', gap: '14px 18px' }}>

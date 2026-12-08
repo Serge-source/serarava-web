@@ -8,6 +8,18 @@ import ImageSlot from '@/components/ImageSlot'
 import { categories, units, amenities, houseRules } from '@/content/seed'
 import type { CategorySlug } from '@/content/seed'
 
+export const dynamic = 'force-dynamic'
+
+async function getSiteImages(): Promise<Record<string, string>> {
+  try {
+    const db = await (await import('@/lib/db')).getDb()
+    const row = await db.pageContent.findUnique({ where: { key: 'site-images' } })
+    return (row?.data as Record<string, string>) ?? {}
+  } catch {
+    return {}
+  }
+}
+
 const iconMap: Record<string, React.ElementType> = {
   waves: Waves, dumbbell: Dumbbell, wifi: Wifi, car: Car, wind: Wind, trees: Trees, umbrella: Umbrella,
   users: Users, 'bed-double': BedDouble, bath: Bath,
@@ -35,6 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function AccommodationDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const imgs = await getSiteImages()
   const { slug } = await params
   const cat = categories.find(c => c.slug === (slug as CategorySlug))
   if (!cat) notFound()
@@ -77,7 +90,7 @@ export default async function AccommodationDetailPage({ params }: { params: Prom
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 12, marginBottom: 56 }}
         >
           <div style={{ position: 'relative', minHeight: 480, borderRadius: 24, overflow: 'hidden', background: '#E8DDCC', gridRow: 'span 2' }}>
-            <ImageSlot placeholder="Main photo (placeholder)" />
+            <ImageSlot src={imgs[`cat_${cat.slug}`]} placeholder="Main photo (placeholder)" />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             {['Bedroom', 'Bathroom', 'Living area', 'Outdoor space'].map(label => (

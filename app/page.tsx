@@ -44,7 +44,7 @@ const homeJsonLd = {
 const p = pages.home
 const homeExplore = explore.filter(e => ['eagle', 'palm', 'arashi', 'dining'].includes(e.key))
 
-async function getSiteImages(): Promise<{ hero?: string; welcome?: string; cta?: string }> {
+async function getSiteImages(): Promise<Record<string, string>> {
   try {
     const db = await (await import('@/lib/db')).getDb()
     const row = await db.pageContent.findUnique({ where: { key: 'site-images' } })
@@ -230,7 +230,7 @@ export default async function HomePage() {
                   className="hover:!-translate-y-1"
                 >
                   <div style={{ position: 'relative', height: 280, background: '#E8DDCC' }}>
-                    <ImageSlot placeholder={`${c.photo} (placeholder)`} />
+                    <ImageSlot src={imgs[`cat_${c.slug}`]} placeholder={`${c.photo} (placeholder)`} />
                     <span
                       style={{
                         position: 'absolute',
@@ -353,7 +353,7 @@ export default async function HomePage() {
                   href="/explore-aruba"
                   style={{ position: 'relative', display: 'block', height: 380, borderRadius: 22, overflow: 'hidden', background: '#D8CBB6', textDecoration: 'none' }}
                 >
-                  <ImageSlot placeholder={`${e.title} (placeholder)`} />
+                  <ImageSlot src={imgs[`explore_${e.key}`]} placeholder={`${e.title} (placeholder)`} />
                   <div
                     style={{
                       position: 'absolute',

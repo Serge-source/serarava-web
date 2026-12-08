@@ -12,6 +12,18 @@ interface SiteImages {
   cat_studios?: string
   cat_suites?: string
   cat_villa?: string
+  cat_studios_bedroom?: string
+  cat_studios_bathroom?: string
+  cat_studios_living?: string
+  cat_studios_outdoor?: string
+  cat_suites_bedroom?: string
+  cat_suites_bathroom?: string
+  cat_suites_living?: string
+  cat_suites_outdoor?: string
+  cat_villa_bedroom?: string
+  cat_villa_bathroom?: string
+  cat_villa_living?: string
+  cat_villa_outdoor?: string
   explore_eagle?: string
   explore_palm?: string
   explore_arashi?: string
@@ -28,6 +40,19 @@ const CATEGORY_SLOTS = [
   { key: 'cat_studios' as const, label: 'Studio interior', desc: 'Photo shown on the Studios card and category page' },
   { key: 'cat_suites' as const, label: 'Suite living space', desc: 'Photo shown on the Suites card and category page' },
   { key: 'cat_villa' as const, label: 'Private villa exterior', desc: 'Photo shown on the Private Villa card and category page' },
+]
+
+const DETAIL_LABELS = [
+  { suffix: 'bedroom', label: 'Bedroom' },
+  { suffix: 'bathroom', label: 'Bathroom' },
+  { suffix: 'living', label: 'Living area' },
+  { suffix: 'outdoor', label: 'Outdoor space' },
+]
+
+const ACCOMMODATION_SECTIONS = [
+  { slug: 'studios', name: 'Serava Studios', mainKey: 'cat_studios' as const, desc: 'Main photo + 4 detail photos shown on the Studios page' },
+  { slug: 'suites', name: 'Serava Suites', mainKey: 'cat_suites' as const, desc: 'Main photo + 4 detail photos shown on the Suites page' },
+  { slug: 'villa', name: 'Serava Private Villa', mainKey: 'cat_villa' as const, desc: 'Main photo + 4 detail photos shown on the Private Villa page' },
 ]
 
 const EXPLORE_SLOTS = [
@@ -224,6 +249,32 @@ export default function PageCopyPage() {
           ))}
         </div>
       </AdminCard>
+
+      {/* Accommodation detail photos */}
+      {ACCOMMODATION_SECTIONS.map(sec => (
+        <AdminCard key={sec.slug} title={sec.name} desc={sec.desc}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(100%,280px),1fr))', gap: '18px 20px' }}>
+            <ImageUploadTile
+              label="Main photo"
+              desc="Large hero image shown at the top of the page"
+              value={siteImages[sec.mainKey]}
+              onChange={url => setSiteImages(prev => ({ ...prev, [sec.mainKey]: url }))}
+            />
+            {DETAIL_LABELS.map(d => {
+              const key = `cat_${sec.slug}_${d.suffix}` as keyof SiteImages
+              return (
+                <ImageUploadTile
+                  key={key}
+                  label={d.label}
+                  desc={`${d.label} photo in the detail grid`}
+                  value={siteImages[key]}
+                  onChange={url => setSiteImages(prev => ({ ...prev, [key]: url }))}
+                />
+              )
+            })}
+          </div>
+        </AdminCard>
+      ))}
 
       {/* Explore section photos */}
       <AdminCard title="Explore section photos" desc="Photos for the Explore Aruba cards on the homepage and explore page.">

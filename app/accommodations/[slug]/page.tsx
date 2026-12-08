@@ -93,11 +93,14 @@ export default async function AccommodationDetailPage({ params }: { params: Prom
             <ImageSlot src={imgs[`cat_${cat.slug}`]} placeholder="Main photo (placeholder)" />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-            {['Bedroom', 'Bathroom', 'Living area', 'Outdoor space'].map(label => (
-              <div key={label} style={{ position: 'relative', height: 234, borderRadius: 20, overflow: 'hidden', background: '#E8DDCC' }}>
-                <ImageSlot placeholder={`${label} (placeholder)`} />
-              </div>
-            ))}
+            {(['bedroom', 'bathroom', 'living', 'outdoor'] as const).map((suffix, i) => {
+              const label = ['Bedroom', 'Bathroom', 'Living area', 'Outdoor space'][i]
+              return (
+                <div key={suffix} style={{ position: 'relative', height: 234, borderRadius: 20, overflow: 'hidden', background: '#E8DDCC' }}>
+                  <ImageSlot src={imgs[`cat_${cat.slug}_${suffix}`]} placeholder={`${label} (placeholder)`} />
+                </div>
+              )
+            })}
           </div>
         </section>
 

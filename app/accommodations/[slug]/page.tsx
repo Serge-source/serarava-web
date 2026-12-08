@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Users, BedDouble, Bath, Waves, Dumbbell, Wifi, Car, Wind, Trees, Umbrella } from 'lucide-react'
+import { Users, BedDouble, Bath, Waves, Dumbbell, Wifi, Car, Wind, Trees, Umbrella, Sun, Coffee, Utensils, Tv, Lock } from 'lucide-react'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import ImageSlot from '@/components/ImageSlot'
@@ -22,6 +22,7 @@ async function getSiteImages(): Promise<Record<string, string>> {
 
 const iconMap: Record<string, React.ElementType> = {
   waves: Waves, dumbbell: Dumbbell, wifi: Wifi, car: Car, wind: Wind, trees: Trees, umbrella: Umbrella,
+  sun: Sun, coffee: Coffee, utensils: Utensils, tv: Tv, lock: Lock,
   users: Users, 'bed-double': BedDouble, bath: Bath,
 }
 

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Users, Waves, Dumbbell, Wifi, Car, Wind, Trees, Umbrella } from 'lucide-react'
+import { Users, Waves, Dumbbell, Wifi, Car, Wind, Trees, Umbrella, Sun, Coffee, Utensils, Tv, Lock } from 'lucide-react'
 import SiteNav from '@/components/SiteNav'
 import SiteFooter from '@/components/SiteFooter'
 import ImageSlot from '@/components/ImageSlot'
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
 
 const iconMap: Record<string, React.ElementType> = {
   waves: Waves, dumbbell: Dumbbell, wifi: Wifi, car: Car, wind: Wind, trees: Trees, umbrella: Umbrella,
+  sun: Sun, coffee: Coffee, utensils: Utensils, tv: Tv, lock: Lock,
 }
 
 const homeJsonLd = {

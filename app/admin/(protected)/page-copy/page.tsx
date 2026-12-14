@@ -179,7 +179,7 @@ export default function PageCopyPage() {
   const [imagesSaved, setImagesSaved] = useState(false)
 
   useEffect(() => {
-    fetch('/api/admin/site-images')
+    fetch('/api/admin/site-images', { cache: 'no-store' })
       .then(r => r.json())
       .then((d: SiteImages) => setSiteImages(d))
       .catch(() => {})

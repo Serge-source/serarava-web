@@ -1,5 +1,3 @@
-export const dynamic = 'force-dynamic'
-
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Users, Waves, Dumbbell, Wifi, Car, Wind, Trees, Umbrella, Sun, Coffee, Utensils, Tv, Lock } from 'lucide-react'

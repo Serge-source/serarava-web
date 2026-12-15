@@ -1,7 +1,5 @@
 'use client'
 
-import NextImage from 'next/image'
-
 interface ImageSlotProps {
   src?: string
   placeholder?: string
@@ -10,17 +8,15 @@ interface ImageSlotProps {
   priority?: boolean
 }
 
-export default function ImageSlot({ src, placeholder, className = '', contain = false, priority = false }: ImageSlotProps) {
+export default function ImageSlot({ src, placeholder, className = '', contain = false }: ImageSlotProps) {
   if (src) {
     return (
-      <NextImage
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
         src={src}
         alt={placeholder ?? ''}
-        fill
-        priority={priority}
         className={className}
-        style={{ objectFit: contain ? 'contain' : 'cover' }}
-        sizes="100vw"
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: contain ? 'contain' : 'cover' }}
       />
     )
   }

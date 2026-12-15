@@ -1,7 +1,6 @@
 'use client'
 
-import { useState, useRef, useCallback } from 'react'
-import Image from 'next/image'
+import { useState, useRef, useCallback, useEffect } from 'react'
 import { AdminPageHeader, fieldStyle } from '../components/AdminCard'
 import { Trash2, Plus, Upload } from 'lucide-react'
 import { gallery as seedGallery, galleryCats } from '@/content/seed'
@@ -15,8 +14,16 @@ export default function GalleryPage() {
   const [items, setItems] = useState<GalleryItemWithUrl[]>(seedGallery)
   const [uploading, setUploading] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
+  const [saveError, setSaveError] = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
   const uploadTargetRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    fetch('/api/admin/gallery', { cache: 'no-store' })
+      .then(r => r.json())
+      .then((data: GalleryItemWithUrl[]) => { if (Array.isArray(data) && data.length) setItems(data) })
+      .catch(() => {})
+  }, [])
 
   const uploadFile = useCallback(async (id: string, file: File) => {
     setUploading(id)
@@ -39,9 +46,7 @@ export default function GalleryPage() {
 
   function handleFileInputChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
-    if (file && uploadTargetRef.current) {
-      uploadFile(uploadTargetRef.current, file)
-    }
+    if (file && uploadTargetRef.current) uploadFile(uploadTargetRef.current, file)
     e.target.value = ''
   }
 
@@ -56,9 +61,31 @@ export default function GalleryPage() {
     if (file) uploadFile(id, file)
   }
 
+  async function saveChanges() {
+    setSaveError('')
+    try {
+      const res = await fetch('/api/admin/gallery', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(items),
+      })
+      if (!res.ok) {
+        const text = await res.text().catch(() => '')
+        let msg = ''
+        try { msg = JSON.parse(text).error ?? '' } catch { msg = text.slice(0, 200) }
+        setSaveError(`Failed to save (HTTP ${res.status}): ${msg || '(no details)'}`)
+        return
+      }
+      setSaved(true)
+      setTimeout(() => setSaved(false), 2500)
+    } catch {
+      setSaveError('Failed to save — check your connection.')
+    }
+  }
+
   return (
     <>
-      <AdminPageHeader title="Gallery" desc="Click or drag a photo onto any tile to upload it. Photos are stored on the server." />
+      <AdminPageHeader title="Gallery" desc="Click or drag a photo onto any tile to upload it. Photos are stored on Cloudflare R2." />
 
       <input
         ref={fileInputRef}
@@ -85,7 +112,6 @@ export default function GalleryPage() {
           const isUploading = uploading === g.id
           return (
             <div key={g.id} style={{ background: '#FFFFFF', border: '1px solid #E4E1DA', borderRadius: 14, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-              {/* Photo tile */}
               <div
                 onClick={() => !isUploading && triggerUpload(g.id)}
                 onDragOver={e => e.preventDefault()}
@@ -105,23 +131,21 @@ export default function GalleryPage() {
                   flexDirection: 'column',
                   gap: 8,
                   outline: 'none',
+                  overflow: 'hidden',
                 }}
               >
                 {g.url ? (
-                  <Image
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
                     src={g.url}
                     alt={g.caption || g.id}
-                    fill
-                    style={{ objectFit: 'cover', opacity: isUploading ? 0.4 : 1, transition: 'opacity .2s' }}
-                    sizes="(max-width: 768px) 100vw, 220px"
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: isUploading ? 0.4 : 1, transition: 'opacity .2s' }}
                   />
                 ) : null}
 
-                {/* Overlay */}
                 <div style={{
                   position: 'absolute', inset: 0,
                   display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6,
-                  background: g.url ? 'rgba(0,0,0,0.0)' : 'transparent',
                   transition: 'background .2s',
                 }}
                   className="tile-overlay"
@@ -136,7 +160,6 @@ export default function GalleryPage() {
                   ) : null}
                 </div>
 
-                {/* Replace badge on hover — shown via CSS */}
                 {g.url && !isUploading && (
                   <div style={{
                     position: 'absolute', bottom: 8, right: 8,
@@ -150,7 +173,6 @@ export default function GalleryPage() {
                 )}
               </div>
 
-              {/* Fields */}
               <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <input
                   value={g.caption}
@@ -186,10 +208,11 @@ export default function GalleryPage() {
         [role="button"]:hover .tile-overlay { background: rgba(0,0,0,0.18) !important; }
       `}</style>
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-        {saved && <span style={{ display: 'flex', alignItems: 'center', fontSize: 13, color: '#5E6F58' }}>✓ Captions and categories saved.</span>}
+      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        {saveError && <span style={{ fontSize: 13, color: '#A3412F' }}>{saveError}</span>}
+        {saved && <span style={{ fontSize: 13, color: '#5E6F58' }}>✓ Gallery saved.</span>}
         <button
-          onClick={() => { setSaved(true); setTimeout(() => setSaved(false), 2500) }}
+          onClick={saveChanges}
           style={{ padding: '11px 22px', border: 'none', borderRadius: 10, background: '#263D35', color: '#F8F6F1', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
         >
           Save changes

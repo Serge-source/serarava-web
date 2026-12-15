@@ -209,10 +209,10 @@ export default async function HomePage() {
                 Stay With Us
               </span>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-playfair-display), serif', fontWeight: 500, fontSize: 'clamp(34px, 4vw, 50px)', lineHeight: 1.12, color: '#263D35' }}>
-                Our Accommodations
+                Our Studio
               </h2>
               <p style={{ margin: 0, maxWidth: 540, fontSize: 16, lineHeight: 1.7, color: '#55554F' }}>
-                Three ways to stay, from studios for two to a villa for the whole family.
+                A calm, private studio for two, steps from Eagle Beach.
               </p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 28 }}>
@@ -246,7 +246,7 @@ export default async function HomePage() {
                         pointerEvents: 'none',
                       }}
                     >
-                      {c.units} {c.units > 1 ? 'units' : 'unit'}
+                      Available Now
                     </span>
                   </div>
                   <div style={{ padding: '28px 26px', display: 'flex', flexDirection: 'column', gap: 14, flex: 1 }}>
@@ -256,7 +256,7 @@ export default async function HomePage() {
                     <p style={{ margin: 0, fontSize: 15, lineHeight: 1.65, color: '#55554F' }}>{c.short}</p>
                     <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, fontWeight: 700, color: '#263D35' }}>
                       <Users size={17} style={{ color: '#82947C' }} />
-                      Up to {c.maxGuests} guests {c.units > 1 ? 'each' : ''}
+                      Up to {c.maxGuests} guests
                     </span>
                     <div style={{ marginTop: 'auto', paddingTop: 10 }}>
                       <Link

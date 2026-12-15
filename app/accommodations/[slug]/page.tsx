@@ -27,7 +27,7 @@ const iconMap: Record<string, React.ElementType> = {
 }
 
 export async function generateStaticParams() {
-  return [{ slug: 'studios' }, { slug: 'suites' }, { slug: 'villa' }]
+  return [{ slug: 'studios' }]
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -54,7 +54,6 @@ export default async function AccommodationDetailPage({ params }: { params: Prom
   if (!cat) notFound()
 
   const catUnits = units.filter(u => u.category === cat.slug && u.status !== 'Hidden')
-  const others = categories.filter(o => o.slug !== cat.slug)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -112,7 +111,7 @@ export default async function AccommodationDetailPage({ params }: { params: Prom
             {/* Overview */}
             <section style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
               <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: '#7A6236' }}>
-                {cat.units} {cat.units > 1 ? 'units' : 'unit'}
+                Available Now
               </span>
               <h1 style={{ margin: 0, fontFamily: 'var(--font-playfair-display), serif', fontWeight: 500, fontSize: 'clamp(38px, 4.6vw, 58px)', lineHeight: 1.08, color: '#263D35' }}>
                 {cat.name}
@@ -212,7 +211,7 @@ export default async function AccommodationDetailPage({ params }: { params: Prom
             <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#C5A875' }}>Reserve</span>
             <span style={{ fontFamily: 'var(--font-playfair-display), serif', fontSize: 28, lineHeight: 1.2 }}>{cat.name}</span>
             <span style={{ fontSize: 15, lineHeight: 1.6, color: '#D6DCD4' }}>
-              Up to {cat.maxGuests} guests · {cat.units} {cat.units > 1 ? 'units' : 'unit'}
+              Up to {cat.maxGuests} guests
             </span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {catUnits.map(u => (
@@ -238,39 +237,6 @@ export default async function AccommodationDetailPage({ params }: { params: Prom
           </aside>
         </div>
 
-        {/* Other accommodations */}
-        <section aria-label="Other stays" style={{ marginTop: 96, display: 'flex', flexDirection: 'column', gap: 24 }}>
-          <h2 style={{ margin: 0, fontFamily: 'var(--font-playfair-display), serif', fontWeight: 500, fontSize: 30, color: '#263D35' }}>Other Accommodations</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 16 }}>
-            {others.map(o => (
-              <Link
-                key={o.slug}
-                href={`/accommodations/${o.slug}`}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: 16,
-                  padding: '24px 26px',
-                  background: '#FFFFFF',
-                  borderRadius: 20,
-                  border: '1px solid rgba(38,61,53,0.08)',
-                  textDecoration: 'none',
-                  transition: 'border-color .2s',
-                }}
-                className="hover:!border-gold"
-              >
-                <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  <span style={{ fontFamily: 'var(--font-playfair-display), serif', fontSize: 22, color: '#263D35' }}>{o.name}</span>
-                  <span style={{ fontSize: 14, color: '#55554F' }}>
-                    {o.units} {o.units > 1 ? 'units' : 'unit'} · up to {o.maxGuests} guests
-                  </span>
-                </span>
-                <span style={{ fontSize: 20, color: '#263D35' }}>→</span>
-              </Link>
-            ))}
-          </div>
-        </section>
       </main>
 
       <SiteFooter />

@@ -11,16 +11,16 @@ import {
 } from '../../content/seed'
 
 describe('seed data integrity', () => {
-  it('has exactly 3 categories', () => {
-    expect(categories).toHaveLength(3)
+  it('has exactly 1 category', () => {
+    expect(categories).toHaveLength(1)
   })
 
-  it('category slugs are studios, suites, villa', () => {
-    expect(categories.map(c => c.slug)).toEqual(['studios', 'suites', 'villa'])
+  it('category slug is studios', () => {
+    expect(categories.map(c => c.slug)).toEqual(['studios'])
   })
 
-  it('has exactly 11 units', () => {
-    expect(units).toHaveLength(11)
+  it('has exactly 1 unit', () => {
+    expect(units).toHaveLength(1)
   })
 
   it('all units reference a valid category', () => {
@@ -30,16 +30,8 @@ describe('seed data integrity', () => {
     }
   })
 
-  it('studios has 7 units', () => {
-    expect(units.filter(u => u.category === 'studios')).toHaveLength(7)
-  })
-
-  it('suites has 3 units', () => {
-    expect(units.filter(u => u.category === 'suites')).toHaveLength(3)
-  })
-
-  it('villa has 1 unit', () => {
-    expect(units.filter(u => u.category === 'villa')).toHaveLength(1)
+  it('studios has 1 unit', () => {
+    expect(units.filter(u => u.category === 'studios')).toHaveLength(1)
   })
 
   it('all units have a name and maxGuests > 0', () => {
@@ -71,8 +63,8 @@ describe('seed data integrity', () => {
     }
   })
 
-  it('SEO entries cover all 11 public routes', () => {
-    expect(seo.length).toBeGreaterThanOrEqual(11)
+  it('SEO entries cover public routes', () => {
+    expect(seo.length).toBeGreaterThanOrEqual(8)
   })
 
   it('SEO titles are non-empty strings', () => {

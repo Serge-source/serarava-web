@@ -212,7 +212,7 @@ export default async function HomePage() {
                 Our Studio
               </h2>
               <p style={{ margin: 0, maxWidth: 540, fontSize: 16, lineHeight: 1.7, color: '#55554F' }}>
-                A calm, private studio for two, steps from Eagle Beach.
+                A calm, private studio for two with full kitchen and parking.
               </p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 28 }}>

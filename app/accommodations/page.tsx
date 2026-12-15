@@ -32,7 +32,7 @@ export default function AccommodationsPage() {
             Our Studio
           </h1>
           <p style={{ margin: 0, maxWidth: 580, fontSize: 17, lineHeight: 1.7, color: '#55554F' }}>
-            A carefully appointed, air-conditioned studio near Eagle Beach with access to the shared pool, fitness area and tropical outdoor spaces.
+            A carefully appointed, air-conditioned studio near Eagle Beach with a full kitchen, Wi-Fi and private parking.
           </p>
         </section>
 

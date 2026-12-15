@@ -84,7 +84,7 @@ export const pages = {
     heroSecondary: 'Book Your Stay',
     welcomeTitle: 'A boutique retreat moments from Eagle Beach',
     welcomeBody:
-      "Serava Retreats is a carefully appointed studio set among tropical gardens in Aruba's Eagle Beach area. Spend mornings by the shared pool, afternoons on the sand and evenings in a calm, comfortable space made for island living.",
+      "Serava Retreats is a carefully appointed studio in Aruba's Eagle Beach area. Cook breakfast in your own kitchen, spend afternoons on the sand and come home to a cool, comfortable space made for island living.",
     ctaTitle: 'Your Aruba Escape Awaits',
     ctaBody: 'Get in touch about availability for the studio.',
   },
@@ -92,7 +92,7 @@ export const pages = {
     title: 'A small retreat with a warm Caribbean welcome',
     storyTitle: 'One studio, one easy island rhythm',
     storyBody1:
-      "Serava Retreats is a carefully appointed studio in Aruba's Eagle Beach area. We kept it intimate on purpose, so every guest has space to breathe and the people looking after you know you by name.",
+      "Serava Retreats is a carefully appointed studio in Aruba's Eagle Beach area. We kept it intimate on purpose — one unit, one focus — so every guest gets our full attention and the comfort of feeling at home.",
     storyBody2:
       'Whether you are travelling as a couple or a solo traveller, Serava is a quiet base from which to enjoy the beach, the island and each other.',
   },
@@ -112,21 +112,21 @@ export const seo: SeoEntry[] = [
     route: '/',
     title: 'Serava Retreats | Boutique Studio Vacation Rental near Eagle Beach, Aruba',
     description:
-      'Serava Retreats offers a boutique studio near Eagle Beach, Aruba, with a shared pool, fitness area and tropical outdoor spaces.',
+      'Serava Retreats offers a boutique studio near Eagle Beach, Aruba, with air-conditioning, full kitchen, Wi-Fi and private parking.',
   },
   {
     key: 'accommodations',
     route: '/accommodations',
     title: 'Studio | Aruba Vacation Rental near Eagle Beach | Serava Retreats',
     description:
-      'Our studio at Serava Retreats near Eagle Beach, Aruba — air-conditioned, fully equipped and steps from the beach.',
+      'Our studio at Serava Retreats near Eagle Beach, Aruba — air-conditioned, full kitchen, Wi-Fi and private parking included.',
   },
   {
     key: 'amenities',
     route: '/amenities',
     title: 'Amenities | Pool, Fitness & Tropical Gardens | Serava Retreats Aruba',
     description:
-      'Shared swimming pool, fitness area, Wi-Fi, parking, air-conditioning and tropical outdoor spaces at Serava Retreats near Eagle Beach, Aruba.',
+      'Air-conditioning, full kitchen, Wi-Fi and private parking at Serava Retreats near Eagle Beach, Aruba.',
   },
   {
     key: 'gallery',
@@ -168,7 +168,7 @@ export const seo: SeoEntry[] = [
     route: '/accommodations/studios',
     title: 'Studio | Serava Retreats, Eagle Beach Aruba',
     description:
-      'Our studio at Serava Retreats near Eagle Beach, Aruba — air-conditioned, with a kitchenette and access to the shared pool.',
+      'Our studio at Serava Retreats near Eagle Beach, Aruba — air-conditioned, full kitchen, Wi-Fi and private parking.',
   },
 ]
 
@@ -179,17 +179,16 @@ export const categories: Category[] = [
     filter: 'Studio',
     units: 1,
     maxGuests: 2,
-    short: 'A bright, air-conditioned studio for couples and solo travellers, a short walk from Eagle Beach.',
+    short: 'A bright, air-conditioned studio with full kitchen and parking, a short drive from Eagle Beach.',
     description:
-      'Our studio is designed for two. A calm, private base for beach days and slow evenings, with access to the shared pool and tropical outdoor spaces.',
+      'Our studio is designed for two. A calm, private base for beach days and slow evenings, with air-conditioning, full kitchen, Wi-Fi and on-site parking.',
     bedrooms: 'Studio layout (to be confirmed)', // PLACEHOLDER
     bathrooms: 'To be confirmed',               // PLACEHOLDER
     amenities: [
       ['wind', 'Air-conditioning'],
       ['wifi', 'Wi-Fi'],
-      ['waves', 'Pool access'],
+      ['utensils', 'Full kitchen'],
       ['car', 'Parking'],
-      ['trees', 'Outdoor areas'],
     ],
     photo: 'Studio interior',
   },
@@ -206,13 +205,11 @@ export const units: Unit[] = [
 ]
 
 export const amenities: Amenity[] = [
-  { icon: 'waves', title: 'Shared Swimming Pool', text: 'A calm pool surrounded by sun loungers and tropical planting.' },
-  { icon: 'dumbbell', title: 'Small Fitness Area', text: 'Keep up your routine without leaving the property.' },
-  { icon: 'wifi', title: 'Wi-Fi', text: 'Wireless internet throughout the property.' },
-  { icon: 'car', title: 'Parking', text: 'On-site parking for guests.' },
-  { icon: 'wind', title: 'Air-Conditioned Rooms', text: 'Every accommodation is air-conditioned.' },
-  { icon: 'trees', title: 'Outdoor Relaxation', text: 'Shaded tropical spaces to read, rest and unwind.' },
-  { icon: 'umbrella', title: 'Near Eagle Beach', text: "Close to one of the Caribbean's best-loved beaches." },
+  { icon: 'wind', title: 'Air-Conditioning', text: 'The studio is fully air-conditioned for a comfortable stay year-round.' },
+  { icon: 'wifi', title: 'Wi-Fi', text: 'High-speed wireless internet included.' },
+  { icon: 'utensils', title: 'Full Kitchen', text: 'A fully equipped kitchen so you can cook at home.' },
+  { icon: 'car', title: 'Parking', text: 'Private on-site parking for guests.' },
+  { icon: 'umbrella', title: 'Near Eagle Beach', text: "A short drive from one of the Caribbean's best-loved beaches." },
 ]
 
 export const houseRules: string[] = [
@@ -233,17 +230,15 @@ export const explore: ExploreEntry[] = [
   { key: 'sights', cat: 'Attractions', title: 'Island Attractions', text: 'Arikok National Park, the California Lighthouse and the Alto Vista Chapel.' },
 ]
 
-export const galleryCats = ['Property', 'Studio', 'Swimming Pool', 'Outdoor Areas']
+export const galleryCats = ['Property', 'Studio', 'Outdoor Areas']
 
 export const gallery: GalleryItem[] = [
   { id: 'g-prop-1', cat: 'Property', caption: 'Property entrance' },
-  { id: 'g-pool-1', cat: 'Swimming Pool', caption: 'Pool and loungers' },
   { id: 'g-studio-1', cat: 'Studio', caption: 'Studio bedroom' },
-  { id: 'g-out-1', cat: 'Outdoor Areas', caption: 'Tropical garden' },
-  { id: 'g-prop-2', cat: 'Property', caption: 'Courtyard' },
-  { id: 'g-studio-2', cat: 'Studio', caption: 'Studio bathroom' },
-  { id: 'g-pool-2', cat: 'Swimming Pool', caption: 'Pool at dusk' },
-  { id: 'g-out-2', cat: 'Outdoor Areas', caption: 'Shaded seating' },
+  { id: 'g-studio-2', cat: 'Studio', caption: 'Studio kitchen' },
+  { id: 'g-studio-3', cat: 'Studio', caption: 'Studio bathroom' },
+  { id: 'g-prop-2', cat: 'Property', caption: 'Exterior' },
+  { id: 'g-out-1', cat: 'Outdoor Areas', caption: 'Outdoor space' },
 ]
 
 export const adminUsers = [
